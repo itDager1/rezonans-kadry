@@ -1,0 +1,7 @@
+# Компоненты и материалы
+
+- Команда «Резонанс». Для разработки сайта, браузерных моделей и проверок использован Codex. Скрипты подготовки и проверки синтетических примеров находятся в `tools/`.
+- [Знак «Отдела кадров»](https://spacehackathons.sea-ailab.ru/assets/partners/otdel-kadrov.png) взят из [каталога партнёров](https://spacehackathons.sea-ailab.ru/participants/). Права у правообладателя. Коммерческое использование нужно согласовать. Главная иллюстрация создана с ImageGen, портреты вымышлены.
+- Manrope, локальные файлы кириллицы и латиницы из @fontsource-variable/manrope 5.3.2. [Лицензия SIL OFL 1.1](../site/assets/manrope-license.txt).
+- Локальный сервер использует стандартные модули Node.js 24, включая SQLite. Для дополнительного теста интерфейса нужен Playwright. [Ollama](https://docs.ollama.com/capabilities/structured-outputs) и [Qwen2.5 1.5B](https://ollama.com/library/qwen2.5:1.5b) устанавливаются отдельно. Команда не обучала Qwen.
+- [Полный показ «С первого дня»](../demo.mp4) предоставлен участником. Для прежних промоматериалов команда указывала Canvas, FFmpeg, Playwright, ImageGen и [Silero TTS v5_cis_base](https://github.com/snakers4/silero-models#v5-cis-base-models), Copyright (c) 2025-present Silero Team, [MIT](https://github.com/snakers4/silero-models/blob/master/LICENSE_CIS). Состав озвучки полного показа отдельно не установлен. Веса синтеза речи не распространяются.

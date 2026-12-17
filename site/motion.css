@@ -1,0 +1,107 @@
+/* При наведении на кнопку ИИ откликается её значок. Фото остаётся на месте. */
+.hero .visual img { transition: none; transform: none !important }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { --motion-ease: cubic-bezier(.22, .72, .24, 1) }
+
+  /* Даже первый кадр читаем. translate сохраняет transform при наведении
+     на карточку и центрирование уведомления в кабинете. */
+  @keyframes kadry-rise {
+    from { opacity: .76; translate: 0 8px }
+  }
+  @keyframes kadry-line {
+    from { transform: scaleX(.35) }
+  }
+  @keyframes kadry-spark {
+    45% { transform: rotate(12deg) scale(1.16) }
+  }
+  @keyframes kadry-mark {
+    from { opacity: .64; transform: scale(.88) }
+  }
+  @keyframes kadry-dialog {
+    from { opacity: .7; transform: translateY(7px) scale(.99) }
+  }
+  @keyframes kadry-dim {
+    from { opacity: .35 }
+  }
+
+  .intro .eyebrow span {
+    transform-origin: left center;
+    animation: kadry-line 430ms var(--motion-ease);
+  }
+  .intro > :is(h1, p, .actions), .motion-in {
+    animation: kadry-rise 400ms var(--motion-ease) backwards;
+  }
+  .intro > p { animation-delay: 45ms }
+  .intro > .actions { animation-delay: 85ms }
+  .intro [data-ai] i[data-icon="spark"] {
+    animation: kadry-spark 520ms var(--motion-ease) 480ms;
+  }
+
+  @media (min-width: 561px) {
+    .card.motion-in:nth-child(even) { animation-delay: 40ms }
+  }
+  @media (min-width: 1001px) {
+    .card.motion-in:nth-child(3) { animation-delay: 80ms }
+    .card.motion-in:nth-child(4) { animation-delay: 120ms }
+    #nav a { position: relative }
+    #nav a::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -6px;
+      height: 2px;
+      background: var(--red);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 230ms var(--motion-ease);
+    }
+    #nav a:is(:hover, :focus-visible, [aria-current])::after { transform: scaleX(1) }
+  }
+  @media (max-width: 1000px) {
+    #nav.show { animation: kadry-dialog 200ms var(--motion-ease) }
+    .menu[aria-expanded=true] svg { animation: kadry-mark 180ms var(--motion-ease) }
+  }
+
+  :is(.btn, .text-btn, .team-link, .round, .alt) svg {
+    transition: transform 230ms var(--motion-ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover [data-icon="ne"] svg { transform: translate(1.5px, -1.5px) }
+    :is([data-ai], #pick .btn):hover [data-icon="spark"] svg {
+      transform: rotate(10deg) scale(1.1);
+    }
+    :is(.alt, #prepare, [data-go]):hover:not(:disabled) > svg { transform: translateX(3px) }
+    :is(#retry, .team-link:has([data-icon="back"])):hover svg { transform: translateX(-3px) }
+    .round:hover [data-icon="up"] svg { transform: translateY(-2px) }
+    #refresh:hover svg { transform: rotate(25deg) }
+    #export:enabled:hover svg { transform: translateY(2px) }
+  }
+  .btn:not(:disabled):active, .round:active, .examples button:active {
+    transform: scale(.985);
+    transition-duration: 90ms;
+  }
+
+  dialog[open] { animation: kadry-dialog 240ms var(--motion-ease) }
+  dialog[open]::backdrop { animation: kadry-dim 210ms ease-out }
+  /* При уточнении анимируются только новые блоки ответа. */
+  #match > :is(.consult-answer, .result, [data-clarification], .manual),
+  #success:not([hidden]), #toast:not([hidden]) {
+    animation: kadry-rise 290ms var(--motion-ease) backwards;
+  }
+  #match > .consult-answer ~ .result { animation-delay: 45ms }
+  #success .big-icon, .badge.motion-status {
+    animation: kadry-mark 310ms var(--motion-ease);
+  }
+  #success .big-icon svg {
+    animation: kadry-mark 260ms var(--motion-ease) 100ms backwards;
+  }
+  #plan.motion-in .meta svg, #plan:has(#prepare:disabled) .meta svg {
+    animation: kadry-spark 480ms var(--motion-ease);
+  }
+}
+
+/* Не оставляем сдвиг от базовых :hover на сенсорных экранах. */
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .btn.red:hover, .dark:hover, .card:hover, .card:hover .mini-arrow { transform: none }
+}

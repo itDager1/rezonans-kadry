@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Кабинет команды · Отдел кадров</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="site/assets/mark.svg">
+  <link rel="stylesheet" href="site/style.css">
+  <link rel="stylesheet" href="site/team.css">
+  <link rel="stylesheet" href="site/motion.css">
+  <script defer src="site/mode.js"></script>
+  <script defer src="site/common.js"></script>
+  <script defer src="site/model.js"></script>
+  <script defer src="site/neural.js"></script>
+  <script defer src="site/route.js"></script>
+  <script defer src="site/consult.js"></script>
+  <script defer src="site/interview.js"></script>
+  <script defer src="site/transfer.js"></script>
+  <script defer src="site/team.js"></script>
+  <script defer src="site/motion.js"></script>
+</head>
+<body class="tint">
+<header><div class="wrap bar">
+  <a class="brand" href="index.html"><span class="mark"></span>Отдел кадров</a>
+  <a class="team-link" href="index.html"><i data-icon="back"></i>На сайт</a>
+  <button type="button" class="plain" id="logout" hidden>Выйти</button>
+</div></header>
+<main class="wrap">
+  <div class="eyebrow"><span></span>Кабинет команды</div>
+  <div id="auth" hidden>
+    <form method="post" id="login">
+      <h2>Вход в кабинет</h2>
+      <p>Откройте файл <code>team-token.txt</code> на компьютере с сервером. Путь указан в окне запуска. Если задан <code>KADRY_TOKEN</code>, используйте его значение.</p>
+      <div class="field"><label for="token">Код доступа</label><input id="token" autocomplete="off" type="password" maxlength="256" required></div>
+      <button class="btn red full" type="submit">Войти <i data-icon="arrow"></i></button>
+    </form>
+  </div>
+  <div id="board" hidden>
+    <div class="section-top"><h2>Заявки</h2><div class="options">
+      <button class="round" type="button" id="refresh" aria-label="Обновить список" title="Обновить список"><i data-icon="refresh"></i></button>
+      <button class="btn outline" type="button" id="export"><i data-icon="download"></i>Скачать CSV</button>
+    </div></div>
+    <p id="storage"></p>
+    <button class="text-btn" type="button" id="import-demo" hidden><i data-icon="download"></i>Открыть заявку из файла</button>
+    <div class="tools">
+      <div id="filters" role="group" aria-label="Статус заявки"></div>
+      <div class="search"><i data-icon="search"></i><input id="search" type="search" aria-label="Поиск по заявкам" placeholder="Номер, имя, контакт или задача"></div>
+    </div>
+    <div class="workbench">
+      <div class="inbox" id="inbox"></div>
+      <article id="entry" tabindex="-1" aria-label="Сведения о заявке" hidden></article>
+      <div class="empty" id="empty" hidden><div class="big-icon"><i data-icon="mail"></i></div><h3></h3><p></p><a class="btn dark" href="index.html#request">Оставить заявку <i data-icon="ne"></i></a></div>
+    </div>
+  </div>
+  <p id="error" class="error" role="alert"></p>
+  <div class="toast" id="toast" role="status" hidden></div>
+</main>
+<dialog id="remove" aria-labelledby="remove-title"><div class="inside">
+  <h3 id="remove-title">Удалить тестовую заявку?</h3>
+  <p>Она исчезнет из этого браузера. Восстановить запись будет нельзя.</p>
+  <div class="actions"><button type="button" class="btn outline" data-close>Отмена</button><button type="button" class="btn red" id="confirm">Удалить</button></div>
+</div></dialog>
+</body></html>

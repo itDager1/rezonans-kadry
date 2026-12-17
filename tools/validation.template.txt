@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка ИИ-помощника · Отдел кадров</title>
+<link rel="icon" href="site/assets/mark.svg">
+<style>
+@font-face{font-family:Manrope;src:url(site/assets/manrope-cyrillic-wght-normal.woff2);unicode-range:U+0400-052F}
+@font-face{font-family:Manrope;src:url(site/assets/manrope-latin-wght-normal.woff2);unicode-range:U+0000-024F}
+*{box-sizing:border-box}
+body{background:#f6f6f7;color:#191a20;font:500 15px/1.53 Manrope,Arial,sans-serif;margin:0 auto;padding:0 5vw 60px;max-width:1340px}
+header,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:24px 0;border-bottom:1px solid #d5d5d9}
+strong,a{font-weight:800}a{color:inherit}header strong:before{content:'';display:inline-block;width:11px;height:11px;background:#df302a;margin-right:10px;border-radius:50%}
+h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.05em;line-height:1.13;margin:36px 0 12px}
+p{margin:0;color:#575860;max-width:780px}
+select,input,button{background:white;border:1px solid #c9c9cf;padding:11px 13px;border-radius:10px;color:inherit;font:inherit;min-width:0;max-width:100%}
+button{color:white;background:#202126;border-color:transparent;cursor:pointer;font-weight:700}
+button:hover{background:#bd231d}
+label{display:flex;gap:6px;flex-direction:column;flex:1;min-width:196px;font-size:13px;font-weight:750}
+label select{font-size:15px}
+.run{align-items:flex-end;margin:26px 0 20px}
+section{padding:22px 26px;background:#fff;border-radius:18px;border:1px solid #e6e6e8}
+#summary{font-size:clamp(25px,3vw,34px);font-weight:800;letter-spacing:-.035em}
+#note{max-width:none;margin:5px 0 12px}
+#progress{height:7px;background:#f9c5c0;border-radius:4px;overflow:hidden}
+#progress i{display:block;height:100%;background:#167054}
+#search{flex:1;min-width:180px}
+.filters{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin:26px 0 12px}
+.filters label{flex:0 0 auto;min-width:0;flex-direction:row;align-items:center;font-size:14px;cursor:pointer}
+input[type=checkbox]{accent-color:#c92a24;width:18px;height:18px}
+details{border-bottom:1px solid #dedfe2}
+summary{display:grid;grid-template-columns:48px minmax(0,1fr) 230px 18px;gap:12px;align-items:center;cursor:pointer;padding:15px 3px}
+summary:hover{background:#fff}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:#555;font-size:22px}details[open] summary:after{content:'−'}
+summary b{font-size:14px;color:#146449}
+.bad b{color:#b62620}
+summary small,#count{font-variant-numeric:tabular-nums;color:#65656a}
+details div{padding:0 18px 20px 63px}
+details div p{margin:6px 0}
+details div strong{color:#23242a}
+#empty{padding:24px 0}
+@media(max-width:680px){
+header{font-size:13px}.run>*{width:100%}section{padding:17px}
+summary{grid-template-columns:31px minmax(0,1fr) 12px;gap:5px 9px;align-items:start}
+summary b{grid-area:2/2}summary:after{grid-area:1/3;line-height:1}details div{padding:0 8px 18px 43px}
+.filters{gap:10px}#search{flex-basis:100%}header{padding:16px 0}
+}
+#probe{margin:26px 0 34px;border-radius:20px;background:#fff;padding:clamp(16px,3vw,30px);box-shadow:0 6px 26px #191a2008}
+#probe .bar{margin:9px 0 18px}#probe button{background:#ce2923}#phrase{flex:1;min-width:min(100%,240px)}
+#compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#compare div{border-radius:14px;background:#f5f5f6;padding:16px;display:grid;gap:6px;align-content:start}
+#compare div:last-child{background:#202126;color:#fff}
+#compare small{font-weight:600;opacity:.85}
+#reasons{font-size:14px;margin-top:12px}
+h2{font-size:clamp(22px,3vw,29px);letter-spacing:-.04em;margin-bottom:12px}
+.run{margin-top:12px}
+summary span{overflow-wrap:anywhere}
+@media(max-width:680px){#compare{grid-template-columns:1fr}#probe button{width:100%}#compare div{padding:10px 14px}#phrase{font-size:16px}}
+</style>
+<header><strong>Отдел кадров &nbsp; / &nbsp; Резонанс</strong><a href="index.html">Открыть сайт ↗</a></header>
+<main>
+<h1>Проверка ИИ-помощника</h1>
+<p>Сравните, как меняется выбор услуги при подключении второй модели и правил. Тест запускается на этом устройстве. Все примеры синтетические. Оценивается выбор темы, а не полезность совета.</p>
+<form id="probe"><label for="phrase">Ваш пример без личных данных</label>
+<div class="bar"><input id="phrase" maxlength="1000" required minlength="5" value="Нанять курьера и составить график отпусков"><button>Сравнить</button></div>
+<div id="compare" aria-live="polite"></div><p id="reasons"></p></form>
+<h2>Проверка по готовой разметке</h2><div class="bar run">
+<label>Набор обращений<select id="set"></select></label>
+<label>Режим проверки<select id="mode"><option value="alone">Только нейросеть</option><option value="both">Две модели</option><option value="site">Сайт · модели и правила</option></select></label>
+<button id="again" type="button">Проверить заново</button>
+</div>
+<section aria-live="polite">
+<div id="summary">Загружаем модели…</div>
+<p id="note"></p>
+<div id="progress"><i></i></div>
+</section>
+<div class="filters">
+<input id="search" type="search" placeholder="Поиск по тексту или теме" aria-label="Поиск по тексту или теме">
+<label><input id="errors" type="checkbox"> Только ошибки</label>
+<span id="count"></span>
+</div>
+<div id="rows"></div>
+<p id="empty" hidden>По этому фильтру нет обращений.</p>
+</main>
+<script src="site/model.js"></script>
+<script src="site/neural.js"></script>
+<script src="site/route.js"></script>
+<script src="site/consult.js"></script>
+<script>
+'use strict';
+const {names,answers,datasets}=@@DATA@@;
+Object.assign(names,{clarify:'Уточнить задачу',job:'Поиск работы',terms:'Стоимость и условия',contact:'Как связаться',outside:'Вне профиля компании'});
+const el=id=>document.getElementById(id);
+const make=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
+const titles=['Исходные 525 · обучение','Ещё 300 · обучение','Набор 1 · знакомые 80','Набор 2 · знакомые 80','Набор 3 · знакомые 80','Набор 4 · разобранные 80','Набор 5 · новые 40','Смешанные · 12 пар'];
+Object.keys(datasets).forEach((key,i)=>el('set').add(new Option(titles[i],key)));
+el('set').selectedIndex=6;
+el('mode').value='site';
+function evaluate(q,mode){
+  const linear=window.matchService;
+  let kind='clarify';
+  try{
+    if(mode==='alone')window.matchService=undefined;
+    const prediction=(mode==='site'?window.routeService:window.neuralMatch)(q,v=>kind=v);
+    const id=prediction?.id||kind;
+    return {prediction,id,actual:[names[id],names[prediction?.alternate]].filter(Boolean).join(' + ')};
+  }finally{window.matchService=linear}
+}
+function probe(e){
+  e?.preventDefault();
+  const q=el('phrase').value.trim();
+  el('compare').replaceChildren();el('reasons').textContent='';
+  if(q.length<5){el('reasons').textContent='Напишите хотя бы пять символов.';return}
+  for(const key of ['alone','both','site']){
+    const {actual,prediction}=evaluate(q,key),card=make('div','');
+    card.append(make('small',({alone:'01  Нейросеть',both:'02  Две модели',site:'03  Сайт с правилами'})[key]),make('strong',actual));
+    el('compare').append(card);
+    if(key==='site')el('reasons').textContent=prediction?[(prediction.rule?'Правило «'+prediction.rule+'». ':''),'Слова из запроса — «',prediction.terms.join('», «'),'».'].join(''):'Услуга не выбрана. Посетитель может уточнить задачу или выбрать её вручную.';
+  }
+}
+el('probe').onsubmit=probe;probe();
+const normalize=s=>s.toLowerCase().replace(/ё/g,'е');
+let results=[];
+function filter(){
+  const q=normalize(el('search').value.trim());
+  let found=0;
+  for(const row of results){
+    row.node.hidden=(el('errors').checked && row.ok)||!row.text.includes(q);
+    if(!row.node.hidden)found++;
+  }
+  el('count').textContent=found+' из '+results.length;
+  el('empty').hidden=found>0;
+}
+function render(rows){
+  const list=document.createDocumentFragment();
+  const mode=el("mode").value;
+  const times=[];
+  results=rows.map(({q,detail,second},index)=>{
+    const start=performance.now();
+    const {prediction,id,actual}=evaluate(q,mode);
+    times.push(performance.now()-start);
+    const ok=second?[detail,second].every(k=>[id,prediction?.alternate].includes(k)):detail===id&&!prediction?.alternate;
+    const node=make('details','');
+    if(!ok)node.className='bad';
+    const title=make('summary','');
+
+    title.append(make('small',String(index+1).padStart(3,'0')),make('span',q),make('b',(ok?'✓  ':'✗  ')+actual));
+    const box=make('div','');
+    box.append(make('strong','Ожидалось — '+names[detail]+(second?' + '+names[second]:'')));
+    if (prediction?.id) {
+      const advice=window.consultAnswer(q,id);
+      box.append(make('p',advice.answer),make('strong',actual),make('p',answers[id]+' '+advice.ask));
+    } else box.append(make('p',answers[id]));
+    if(second&&prediction?.alternate)box.append(make('p',window.consultAnswer(q,prediction.alternate).answer));
+    if(prediction?.terms)box.append(make('p',(prediction.rule?'Правило «'+prediction.rule+'». Слова «':'Модель учла слова «')+prediction.terms.join('», «')+'».'));
+    node.append(title,box);list.append(node);
+    return {node,ok,text:normalize(q+' '+actual+' '+names[detail])};
+  });
+  el('rows').replaceChildren(list);
+  const hits=results.filter(row=>row.ok).length;
+  el('summary').textContent=hits+' из '+rows.length+' верно';
+  const i=el('set').selectedIndex;
+  const note=i<2?'Учебные примеры.':i<5?'Знакомые разработчикам фразы.':i===5?'На ошибках этого набора доработаны правила.':i===6?'40 фраз вне обучения. Набор уже проверяли при разработке.':'Засчитываются обе темы в любом порядке.';
+  el('note').textContent=note+' Среднее время выбора темы на этом устройстве — '+(times.reduce((a,b)=>a+b,0)/rows.length).toFixed(2)+' мс. Без загрузки и отрисовки.';
+  el('progress').firstElementChild.style.width=(100*hits/rows.length)+'%';
+  filter();
+}
+function run(){
+  const linear=window.matchService;
+  try {
+    if(!window.neuralMatch||!linear)throw Error('Извлеките весь архив и откройте страницу рядом с папкой site.');
+
+    render(datasets[el('set').value]);
+  }catch(e){el('summary').textContent='Ошибка запуска';el('note').textContent=e.message;throw e}
+  finally{window.matchService=linear}
+}
+el('again').onclick=run;el('mode').onchange=run;
+el('set').onchange=()=>{el('search').value='';el('errors').checked=false;run()};
+el('errors').onchange=el('search').oninput=filter;
+run();
+</script>
+</html>
